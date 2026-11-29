@@ -1266,6 +1266,28 @@ html[data-theme=dark] #sec-win table.zt th.zh.on{color:var(--ink)}
 html[data-theme=dark] #s-race .note.scrl{color:var(--ink)}
 html[data-theme=dark] #s-race details.rhow>summary{color:#dcc6a3;background:#2a241c}
 html[data-theme=dark] #s-race details.rhow>summary::before{background:#9c7c50;color:#f6f1e8}
+
+#s-record .rec2 .rtab{position:sticky;top:37px;z-index:30;margin:14px 0 0}
+#s-record .rec2 .rtab button{padding:9px 0;font-size:12.5px;white-space:nowrap;letter-spacing:.02em}
+#s-record .rec2 .rtab{border:none;background:#fff;box-shadow:0 1px 2px rgba(38,48,94,.06),0 4px 14px rgba(38,48,94,.07)}
+#s-record .rec2 .rtab button{color:var(--mute)}
+#s-record .rec2 .rtab button.on{background:var(--ac);color:#fff}
+html[data-theme=dark] #s-record .rec2 .rtab{background:var(--bg);box-shadow:none;border:1px solid var(--line)}
+#s-record .rec2 .rtp{display:none}
+#s-record .rec2[data-t=all] .rtp[data-t=all],#s-record .rec2[data-t=tf] .rtp[data-t=tf],#s-record .rec2[data-t=um] .rtp[data-t=um]{display:block}
+#s-record .rec2 .rtp>.lead:first-child{margin-top:16px}
+#s-record .rec2 .rtp>.defs:first-child{margin-top:18px}
+#s-record .rec2 .rnt{font-size:11px;color:var(--mute);letter-spacing:.02em;margin-top:8px}
+#s-record .rec2 .rsc{margin-top:20px}
+#s-record .rec2 .rsh{display:flex;align-items:center;gap:8px;min-height:28px}
+#s-record .rec2 .rsh b{font-size:15px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+#s-record .rec2 .rsh>span{font-size:11px;color:var(--mute);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-record .rec2 .rsh>span .k{margin:0 4px 0 0}
+#s-record .rec2 .rsh button{margin-left:auto;flex:none;font-size:11.5px;font-weight:800;color:var(--ac);display:flex;align-items:center;gap:5px;padding:4px 0 4px 6px;white-space:nowrap;font-family:inherit;cursor:pointer;background:none;border:none}
+#s-record .rec2 .rsh button i{width:6px;height:6px;border-right:2px solid var(--ac);border-bottom:2px solid var(--ac);transform:rotate(-45deg);margin-right:2px}
+#s-record .rec2 .rsp{font-size:10.5px;color:var(--soft);margin-top:1px;font-family:'DM Mono','M PLUS Rounded 1c','Zen Maru Gothic',sans-serif;letter-spacing:.04em}
+#s-record .rec2 .rsc .stat{margin-top:8px}
+#s-record .rec2 .rtp>.hs:nth-child(n+2){margin-top:34px}
 </style>
 </head>
 <body>
@@ -1314,7 +1336,7 @@ html[data-theme=dark] #s-race details.rhow>summary::before{background:#9c7c50;co
 </div></div>
 <script>
 const DAYS=["20261129"];             
-const BUILT='2026-11-29T2131';
+const BUILT='2026-11-29T2136';
 const GATED=true;         
 const NOTE_URL="";       
 const $=s=>document.querySelector(s);
@@ -1807,6 +1829,16 @@ function evBlk(E,md){
     <div id="evday" style="margin-top:20px">${P.card}</div>
     <div class="sub" style="margin-top:20px">日ごと</div>${tabs}
     <table class="t"><thead><tr><th>日付</th><th>頭数</th><th>勝ち</th><th>単勝</th><th>複勝</th></tr></thead><tbody id="evrows">${P.rowsHtml}</tbody></table></div>`; }
+ 
+let RECT='all';
+function recSetTab(k){ RECT=k; const r=document.querySelector('#s-record .rec2'); if(!r) return; r.dataset.t=k;
+  r.querySelectorAll('.rtab button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  const h=r.querySelector('h2'); if(h){ const y=h.getBoundingClientRect().bottom+scrollY-30; if(scrollY>y) window.scrollTo({top:y}); } }
+function recSumCards(E,g,U,u1,md){  
+  const card=(k,name,def,per,stat)=>`<div class="rsc"><div class="rsh"><b>${name}</b><span>${def}</span><button type="button" onclick="recSetTab('${k}')">くわしく<i></i></button></div><div class="rsp">${per||'&nbsp;'}</div>${stat}</div>`;
+  return `<div class="lead">どれも、100円ずつ買ったときの成績です。</div>`
+   + card('tf','単複',`<span class="k g">一番だし</span>期待値${gTh().toFixed(2)}以上・${gCap()}倍未満`, E&&E.start?`${md(E.start)}〜${E.end?md(E.end):''}`:'', `<div class="stat">${recTile('単勝 回収率',g.n?recPct(g.win_ret):'—',g.n?recHi(g.win_ret):'')}${recTile('複勝 回収率',g.n?recPct(g.plc_ret):'—',g.n?recHi(g.plc_ret):'')}${recTile('頭数',g.n||0)}</div>`)
+   + card('um','馬連','<span class="k g">一番だし</span>軸も相手も強い組', U&&U.start?`${md(U.start)}〜${U.end?md(U.end):''}`:'', recUm3(u1)); }
 async function renderRecord(useCache){ const el=$('#s-record'); if(!el) return;
   if(!useCache||!RECJ){ try{ const r=await fetch(`data/record.json?v=${BUILT}`,{cache:'no-store'}); RECJ=r.ok?await r.json():null; }catch(e){ RECJ=null; } }
   const {E,C:X}=evShape(RECJ); const md=evMd;
@@ -1819,21 +1851,19 @@ async function renderRecord(useCache){ const el=$('#s-record'); if(!el) return;
         const tabs=months.length?`<div class="mtab">${months.slice().reverse().map(m=>`<button type="button" class="${m===CALM?'on':''}" onclick="CALM='${m}';renderRecord(true)">${+m.slice(4)}月</button>`).join('')}</div>`:'';
         const rows=(X.daily||[]).filter(d=>String(d.d).slice(0,6)===CALM).slice().reverse();
         return `<div class="sub" style="margin-top:14px">日ごと（${CALM?CALM.slice(0,4)+'年'+(+CALM.slice(4))+'月':''}）</div>${tabs}<table class="t"><thead><tr><th>日付</th><th>レース</th><th>頭数</th><th>出した勝率の合計</th><th>勝った馬</th></tr></thead><tbody>${rows.map(d=>`<tr><td>${md(d.d)}</td><td>${d.races}</td><td>${d.horses}</td><td>${d.calc.toFixed(1)}</td><td>${d.wins}</td></tr>`).join('')}</tbody></table>`; })()}`; };
-  const g=(E&&E.gold)||{}, U=E&&E.um, u1=(U&&U.t1)||{}; const go=id=>`document.getElementById('${id}').scrollIntoView({behavior:'smooth',block:'start'})`;
-  el.innerHTML=`<div class="hto rec2"><h2>${ico('chart')}記録</h2><div class="lead">発走10分前に確定した<span class="k g">一番だし</span>を、100円ずつ買ったときの成績です。</div>
-    <div class="top"><div class="stat">${recTile('単勝',g.n?recPct(g.win_ret):'—',g.n?recHi(g.win_ret):'')}${recTile('複勝',g.n?recPct(g.plc_ret):'—',g.n?recHi(g.plc_ret):'')}${recTile('馬連',u1.n?recPct(u1.ret):'—',u1.n?recHi(u1.ret):'')}</div>
-      <div class="note">一番だしの通算の回収率（単勝・複勝は${E&&E.start?md(E.start):'11/13'}〜、馬連は${md((U&&U.start)||(E&&E.um_start)||'20261128')}〜）。</div></div>
-    <div class="toc"><button type="button" onclick="${go('rec-tan')}">単勝・複勝</button><button type="button" onclick="${go('rec-um')}">馬連</button><button type="button" onclick="${go('rec-cal')}">勝率の当たり具合</button></div>
-    <div class="hs" id="rec-tan"><div>${ico('chart')}<b>単勝・複勝</b><small>期待値＝勝率×単勝オッズ</small></div></div>
-    <div class="defs"><span><span class="k g">一番だし</span>期待値${gTh().toFixed(2)}以上・単勝${gCap()}倍未満</span></div>
-    ${evBlk(E,md)}
-    <div class="hs" id="rec-um"><div>${ico('chart')}<b>馬連</b><small>軸1頭から相手2頭まで</small></div></div>
-    <div class="defs"><span><span class="k g">一番だし</span>軸も相手も強い組</span><span><span class="k g2">二番だし</span>条件に合う組すべて</span></div>
-    ${umRecBlk(E)}
-    <div class="hs" id="rec-cal"><div>${ico('chart')}<b>勝率の当たり具合</b><small>出した勝率と実際</small></div></div>
-    <div class="lead">勝率の帯ごとに、出した勝率の平均と、実際に勝った割合をくらべます。2つが近いほど、勝率が合っています。</div>
-    <div class="rc">${blk(X,'うまみの勝率の帯ごと'+(X?'（'+md(X.start)+'〜'+md(X.end)+'）':''))}</div>
-    <details class="evg" style="margin-top:18px"><summary><span>数え方</span></summary><div class="note">一番だしは、発走15分前に期待値（勝率×単勝オッズ）が${gTh().toFixed(2)}以上・単勝${gCap()}倍未満だった馬のうち、10分前の確かめで残った馬です。<br>成績は100円ずつ買ったときのもので、払戻は確定の単勝・複勝（100円あたり）。的中は、単勝は1着、複勝は払戻があった馬を数えます。<br>結果が出たレースだけ数えています。判定の時刻のオッズや結果が取れなかったレースと、取消・除外の馬は数えません。<br>馬連は、発走15分前に決めた組です。取消が入った馬・組は返還なので数えません。<br>単勝は大きい配当に寄るので、日ごとの差が大きくなります。<br>勝率は、そのとき画面に出していたものです。頭数が少ない帯は、ばらつきが大きくなります。</div></details></div>`; }
+  const g=(E&&E.gold)||{}, U=E&&E.um, u1=(U&&U.t1)||{};
+  const T=[['all','全体'],['tf','単複'],['um','馬連']]; if(!T.some(x=>x[0]===RECT)) RECT='all';
+  el.innerHTML=`<div class="hto rec2" data-t="${RECT}"><h2>${ico('chart')}記録</h2>
+    <div class="seg rtab">${T.map(([k,l])=>`<button type="button" data-k="${k}" class="${k===RECT?'on':''}" onclick="recSetTab('${k}')">${l}</button>`).join('')}</div>
+    <div class="rtp" data-t="all">${recSumCards(E,g,U,u1,md)}
+      <div class="hs" id="rec-cal"><div>${ico('chart')}<b>勝率の当たり具合</b><small>出した勝率と実際</small></div></div>
+      <div class="lead">勝率の帯ごとに、出した勝率の平均と、実際に勝った割合をくらべます。2つが近いほど、勝率が合っています。</div>
+      <div class="rc">${blk(X,'うまみの勝率の帯ごと'+(X?'（'+md(X.start)+'〜'+md(X.end)+'）':''))}</div></div>
+    <div class="rtp" data-t="tf" id="rec-tan"><div class="defs"><span><span class="k g">一番だし</span>期待値${gTh().toFixed(2)}以上・単勝${gCap()}倍未満</span></div>
+      <div class="rnt">期待値＝勝率×単勝オッズ・発走10分前に確定</div>${evBlk(E,md)}</div>
+    <div class="rtp" data-t="um" id="rec-um"><div class="defs"><span><span class="k g">一番だし</span>軸も相手も強い組</span><span><span class="k g2">二番だし</span>条件に合う組すべて</span></div>
+      <div class="rnt">軸1頭から相手2頭まで</div>${umRecBlk(E)}</div>
+    <details class="evg rhow" style="margin-top:18px"><summary><span>数え方</span></summary><div class="note">一番だしは、発走15分前に期待値（勝率×単勝オッズ）が${gTh().toFixed(2)}以上・単勝${gCap()}倍未満だった馬のうち、10分前の確かめで残った馬です。<br>成績は100円ずつ買ったときのもので、払戻は確定の単勝・複勝（100円あたり）。的中は、単勝は1着、複勝は払戻があった馬を数えます。<br>結果が出たレースだけ数えています。判定の時刻のオッズや結果が取れなかったレースと、取消・除外の馬は数えません。<br>馬連は、発走15分前に決めた組です。取消が入った馬・組は返還なので数えません。<br>単勝は大きい配当に寄るので、日ごとの差が大きくなります。<br>勝率は、そのとき画面に出していたものです。頭数が少ない帯は、ばらつきが大きくなります。</div></details></div>`; }
 function renderMem(){ const el=$('#s-mem');
   if(!GATED){ el.innerHTML=`<h2>${ico('user')}会員</h2><div class="box"><b>週の合い言葉は準備中</b><p>いまは全部のレースをそのまま見られます。</p></div>`; return; }
   const od=Object.keys(OPEN).filter(d=>DAYS.includes(d)).sort();
@@ -1876,7 +1906,7 @@ async function main(){ if(!DAYS.length){ $('#hd').innerHTML='<div class="wm"><i>
   document.querySelectorAll('.nav button[data-k]').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(k==='up'){ window.scrollTo({top:0,behavior:'smooth'}); return; } if(k==='list'){ showTab('races'); return; } showTab(k); });
   let lastY=window.scrollY; window.addEventListener('scroll',()=>{ const y=window.scrollY; lastY=y; const rs=$('#rsel'); if(rs) rs.classList.toggle('stuck',y>40); },{passive:true});
   const pull=async()=>{ try{ const r=await fetch(`data/${DAY}.json?t=${Date.now()}`,{cache:'no-store'}); if(r.status===404){ location.reload(); return; } const j=await r.json(); if(j.built!==DATA.built){ CACHE[DAY]=j; if(GATED){ try{ const e=await fetch(`data/enc.json?t=${Date.now()}`,{cache:'no-store'}); if(e.ok){ ENC=await e.json(); OPEN={}; for(const pw of (ls.get(LSK,[])||[])){ try{ await openWith(pw); }catch(x){} } } }catch(x){} } await setDay(DAY); keepUOD(); const y=window.scrollY; renderAll(); window.scrollTo(0,y); } }catch(e){} };
-  const TPLV='64f7d364e0';    
+  const TPLV='f188f062d8';    
   const vReload=v=>{ if(!v||TPLV.indexOf('__')===0||v===TPLV) return false; let t={}; try{ t=JSON.parse(sessionStorage.getItem('sunao_vtry')||'{}'); }catch(e){} if(t.v===v&&Date.now()-(t.t||0)<120000) return false; try{ sessionStorage.setItem('sunao_vtry',JSON.stringify({v,t:Date.now()})); }catch(e){} location.replace(location.pathname+'?v='+v+(cur.race?'&r='+cur.race:'')); return true; };
   let LASTP=Date.now(), BUSY=false;                  
   const tick=async()=>{ if(BUSY||document.hidden) return; BUSY=true;
