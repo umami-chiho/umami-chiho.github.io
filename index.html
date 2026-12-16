@@ -54,6 +54,7 @@ h3{font-family:'DM Mono','M PLUS Rounded 1c','Zen Maru Gothic',sans-serif;font-s
 .lxt{display:grid;column-gap:8px;row-gap:0;align-items:stretch;margin-top:2px}
 .lxt.wide{overflow-x:auto;scrollbar-width:none;margin-left:-14px;margin-right:-14px;padding:0 14px;scroll-padding:0 14px}.lxt.wide::-webkit-scrollbar{display:none}   
 .lxt-vh{position:relative;font-size:11.5px;font-weight:800;text-align:left;padding:0 0 0 15px;margin-bottom:9px;display:flex;gap:5px;align-items:baseline;white-space:nowrap;overflow:hidden}
+.lxt.v3 .lxt-vh{flex-wrap:wrap;align-content:flex-start;row-gap:0}.lxt.v3 .lxt-vh .wx{flex-basis:100%;line-height:1.35}   
 .lxt-vh span{font-family:'DM Mono','M PLUS Rounded 1c','Zen Maru Gothic',sans-serif;font-size:9.5px;color:var(--mute);font-weight:400}
 .lxt-vh::after{content:"";position:absolute;left:15px;right:0;bottom:-5px;height:1.5px;border-radius:1px;background:var(--ac)}
 .lxt-q{position:relative;display:block;width:100%;text-align:left;border:none;background:none;border-radius:0;padding:3px 2px 6px 15px;min-width:0;color:#333}
@@ -71,6 +72,9 @@ h3{font-family:'DM Mono','M PLUS Rounded 1c','Zen Maru Gothic',sans-serif;font-s
 .lxt-q .h i{font-style:normal;font-family:'DM Mono','M PLUS Rounded 1c','Zen Maru Gothic',sans-serif;font-size:8.5px;color:var(--mute)}
 .lxt-q .h em{font-style:normal;font-size:8.5px;font-weight:800;color:#aaa}
 .lxt-q .n{display:block;font-size:9px;font-weight:700;color:#777;line-height:1.25;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lxt-q .n.a{margin-right:13px}
+.lxt.v4 .lxt-q .h em.d{display:none}   
+@media(max-width:340px){.lxt.v4{column-gap:4px}.lxt.v4 .lxt-q .h{gap:2px}.lxt.v4 .lxt-q .h b{font-size:14px}.lxt.v4 .lxt-q .lb{right:0}}
 .lxt-q .w{display:block;font-size:8px;line-height:1.3;color:var(--ac);font-weight:800}
 .lxt-q.fin{color:#b5b5b0}
 .lxt-q.fin .h b{color:#c4c4c0}
@@ -1148,11 +1152,11 @@ html[data-theme=dark] .l3b.k3{background:#2b2a27;color:#d5d5d3}
 html[data-theme=dark] .pt td.nmr{color:var(--mute)}
 html[data-theme=dark] .jtl div b{color:var(--mute)}
 html[data-theme=dark] .jtl div span small{color:var(--mute)}
-html[data-theme=dark] .lxt-q .lb.u-main{background:#3a3115}
+html[data-theme=dark] .lxt-q .lb.u-main{background:#d5b75a}
 html[data-theme=dark] .lxt-q .lb.u-mid{background:#1a1c21;box-shadow:inset 0 0 0 1.5px #b0954a}
 html[data-theme=dark] .lxt-q .lb.u-ana{background:#1a1c21;box-shadow:inset 0 0 0 1.5px #54575f}
 html[data-theme=dark] .lxt-q .ac{background:#221d14;color:#e8b36c;box-shadow:inset 0 0 0 1px #b0964a}
-html[data-theme=dark] .lxt-lg i.lb.u-main{background:#3a3115}
+html[data-theme=dark] .lxt-lg i.lb.u-main{background:#d5b75a}
 html[data-theme=dark] .lxt-lg i.lb.u-mid{background:#1a1c21;box-shadow:inset 0 0 0 1.5px #b0954a}
 html[data-theme=dark] .lxt-lg i.lb.u-ana{background:#1a1c21;box-shadow:inset 0 0 0 1.5px #54575f}
 html[data-theme=dark] .lxt-lg i.ac{background:#221d14;box-shadow:inset 0 0 0 1px #b0964a}
@@ -1617,7 +1621,7 @@ html[data-theme=dark] #s-record .rec2 .rc>.rc{background:#1a1c21;box-shadow:none
 </div></div>
 <script>
 const DAYS=["20261216"];             
-const BUILT='2026-12-16T2240';
+const BUILT='2026-12-16T2245';
 const GATED=true;         
 const NOTE_URL="";       
 const $=s=>document.querySelector(s);
@@ -1767,13 +1771,13 @@ function renderRaces(){ const el=$('#s-races'); const X=lxDay(); const LK=locked
   const cell=(r,rs)=>{ if(!r) return '<div class="lxt-q empty"></div>';
     const ok=lxOk(r), f=lxFin(r), w=!f&&lxGone(r,X), isn=NX.has(r.rid);
     const c=['lxt-q',!ok?'dis':f?'fin':w?'wait':'up',isn?'nx':'',r===rs[0]?'first':'',r===rs[rs.length-1]?'last':''].filter(Boolean).join(' ');
-    let mk=''; if(ok&&!f&&!w&&!LK){ const L=raceLabel(r); if(L&&L.k!=='none') mk+=`<span class="lb u-${L.k}"></span>`; const a=alertN(r); if(a) mk+=`<span class="ac">${a}</span>`; }
-    return `<button type="button" class="${c}" data-rid="${r.rid}"${ok?'':' disabled'}><span class="h"><b>${r.R}</b><i>${esc(r.time||'')}</i><em>${r.surface==='芝'?'芝':'ダ'}</em></span><span class="n">${esc(r.name)}</span>${ok&&w?(lxNone(r,X)?'<span class="w no">結果なし</span>':'<span class="w">結果待ち</span>'):''}${mk}</button>`; };
+    let mk='', na=''; if(ok&&!f&&!w&&!LK){ const L=raceLabel(r); if(L&&L.k!=='none') mk+=`<span class="lb u-${L.k}"></span>`; const a=alertN(r); if(a){ na=' a'; mk+=`<span class="ac">${a}</span>`; } }
+    return `<button type="button" class="${c}" data-rid="${r.rid}"${ok?'':' disabled'}><span class="h"><b>${r.R}</b><i>${esc(r.time||'')}</i><em${r.surface==='芝'?'':' class="d"'}>${r.surface==='芝'?'芝':'ダ'}</em></span><span class="n${na}">${esc(r.name)}</span>${ok&&w?(lxNone(r,X)?'<span class="w no">結果なし</span>':'<span class="w">結果待ち</span>'):''}${mk}</button>`; };
   let rows=''; for(let i=0;i<maxR;i++) rows+=byV.map(rs=>cell(rs[i],rs)).join('');
   const heads=VENUES.map((v,i)=>{ const rs=byV[i], fin=rs.filter(r=>lxFin(r)).length; const r0=rs.find(r=>r.weather||r.going)||{}; const wx=[r0.weather,r0.going].filter(Boolean).join('・');
     return `<div class="lxt-vh">${esc(v)}<span>${X.past?'終了':`${fin}/${rs.length}`}</span>${wx?`<span class="wx">${esc(wx)}</span>`:''}</div>`; }).join('');
   const lg=`<div class="lxt-lg"><span><i class="d f"></i>終了</span><span><i class="d x"></i>次のレース</span>${LK?'':`<span><i class="lb u-main"></i>本線</span><span><i class="lb u-mid"></i>相手</span><span><i class="lb u-ana"></i>穴</span><span><i class="ac"></i>人気裏切りアラート</span>`}</div>`;
-  const map=VENUES.length?`<div class="lxh"><b>${X.today?'きょうのレース':X.past?'全レース（終了）':'全レース'}</b><span>押すとそのレースへ</span></div><div class="lxt${VENUES.length>4?' wide':''}" style="grid-template-columns:repeat(${VENUES.length},${VENUES.length>4?'90px':'minmax(0,1fr)'})">${heads}${rows}</div>${lg}`:'<div class="pend">この日のレースはまだありません</div>';
+  const map=VENUES.length?`<div class="lxh"><b>${X.today?'きょうのレース':X.past?'全レース（終了）':'全レース'}</b><span>押すとそのレースへ</span></div><div class="lxt${VENUES.length>4?' wide':''}${VENUES.length>2?' v3':''}${VENUES.length>3?' v4':''}" style="grid-template-columns:repeat(${VENUES.length},${VENUES.length>4?'90px':'minmax(0,1fr)'})">${heads}${rows}</div>${lg}`:'<div class="pend">この日のレースはまだありません</div>';
   el.innerHTML=`<h2>${ico('flag')}レース</h2>${dsel}${map}`;
   el.querySelectorAll('.dsel button').forEach(b=>b.onclick=async()=>{ await setDay(b.dataset.d); ls.set('sunao_day',DAY); renderAll(); showTab('races'); });
   el.querySelectorAll('[data-rid]').forEach(b=>{ if(b.disabled) return; b.onclick=()=>openRace(b.dataset.rid); });
@@ -2272,7 +2276,7 @@ async function main(){ if(!DAYS.length){ $('#hd').innerHTML='<div class="wm"><i>
   document.querySelectorAll('.nav button[data-k]').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(k==='up'){ window.scrollTo({top:0,behavior:'smooth'}); return; } if(k==='list'){ showTab('races'); return; } showTab(k); });
   let lastY=window.scrollY; window.addEventListener('scroll',()=>{ const y=window.scrollY; lastY=y; const rs=$('#rsel'); if(rs) rs.classList.toggle('stuck',y>40); },{passive:true});
   const pull=async()=>{ try{ const r=await fetch(`data/${DAY}.json?t=${Date.now()}`,{cache:'no-store'}); if(r.status===404){ location.reload(); return; } const j=await r.json(); if(j.built!==DATA.built){ CACHE[DAY]=j; if(GATED){ try{ const e=await fetch(`data/enc.json?t=${Date.now()}`,{cache:'no-store'}); if(e.ok){ ENC=await e.json(); OPEN={}; for(const pw of (ls.get(LSK,[])||[])){ try{ await openWith(pw); }catch(x){} } } }catch(x){} } await setDay(DAY); keepUOD(); const y=window.scrollY; renderAll(); window.scrollTo(0,y); } }catch(e){} };
-  const TPLV='e090a7dca9';    
+  const TPLV='5521143137';    
   const vReload=v=>{ if(!v||TPLV.indexOf('__')===0||v===TPLV) return false; let t={}; try{ t=JSON.parse(sessionStorage.getItem('sunao_vtry')||'{}'); }catch(e){} if(t.v===v&&Date.now()-(t.t||0)<120000) return false; try{ sessionStorage.setItem('sunao_vtry',JSON.stringify({v,t:Date.now()})); }catch(e){} location.replace(location.pathname+'?v='+v+(cur.race?'&r='+cur.race:'')); return true; };
   let LASTP=Date.now(), BUSY=false;                  
   const tick=async()=>{ if(BUSY||document.hidden) return; BUSY=true;
