@@ -185,7 +185,7 @@ h3{font-family:'DM Mono','M PLUS Rounded 1c','Zen Maru Gothic',sans-serif;font-s
 
 
 .rs-a{display:flex;align-items:center;gap:8px;min-width:0}
-.rs-v{display:flex;border:1.5px solid #9a9a9a;border-radius:999px;overflow:hidden;flex:none;background:#fff}
+.rs-v{display:flex;border:1.5px solid #9a9a9a;border-radius:999px;flex:none;background:#fff}
 #rsel .rs-v button{padding:4px 10px;font-size:11.5px;font-weight:700;color:#555;white-space:nowrap;line-height:1.35}
 #rsel .rs-v button+button{border-left:1px solid #e2e2dc}
 #rsel .rs-v button.vo{background:var(--ac);color:#fff}#rsel .rs-v button.cur:not(.vo){color:var(--ac)}
@@ -490,7 +490,7 @@ html[data-theme=dark] #rsel .rs-r button .ck svg{stroke:#6d6f75}html[data-theme=
 #s-race .zt td.evc small{display:block;margin:1px 0 0;color:var(--mute);font-size:9px;font-weight:500;letter-spacing:0}
 #s-race .zt td.mono{font-family:'DM Mono','M PLUS Rounded 1c','Zen Maru Gothic',sans-serif;font-size:12.5px;color:var(--ink)}
 #s-race .zt tr.e1 td{background:#fff}#s-race .zt tr.e1 td.evc,#s-race .zt tr.e1 td.kev{font-weight:700;color:#b39a52}
-#s-race .zt tr.e2 td{background:#f5e19e}#s-race .zt tr.e2 td.evc,#s-race .zt tr.e2 td.kev{font-weight:700;color:#5a4000}
+#s-race .zt tr.e2 td.nm small{color:#7d6832}html[data-theme=dark] #s-race .zt tr.e2 td.nm small{color:#c9b784}#s-race .zt tr.e2 td{background:#f5e19e}#s-race .zt tr.e2 td.evc,#s-race .zt tr.e2 td.kev{font-weight:700;color:#5a4000}
 #s-race .zt tr.scr td{opacity:.42}
 #s-race .zt td.kp{text-align:right}#s-race .zt td.kp span{display:inline-block;min-width:54px;padding:4px 6px;border:1px solid #e2e1db;border-radius:8px;background:#fff;font-family:'DM Mono','M PLUS Rounded 1c','Zen Maru Gothic',sans-serif;font-size:12.5px;text-align:right}
 #s-race .zt tr.e2 td.kp span{background:#fff}
@@ -586,6 +586,7 @@ html[data-theme=dark] #rsel .rs-r button .ck svg{stroke:#6d6f75}html[data-theme=
 #s-race .sum{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-top:1.5px solid var(--ink);margin-top:6px;font-weight:700;align-items:center;flex-wrap:wrap;gap:6px}
 #s-race .sum .kph{font-size:10px;color:#9a6a00;margin-left:6px;font-weight:500}
 #s-race .lnk-s{margin-left:8px;border:1.5px solid #e2e1db;border-radius:999px;background:#fff;font-size:10px;font-weight:700;padding:3px 8px;color:var(--ink);font-family:inherit}
+:where(#s-race .lnk-s,#s-race .nbh button,#s-race .zt button.x,.rs-v button,#s-race details.rhow>summary){position:relative}:where(#s-race .lnk-s,#s-race .nbh button,#s-race .zt button.x,.rs-v button,#s-race details.rhow>summary)::after{content:"";position:absolute;inset:-9px -4px}#s-race .zt button.x::after{inset:-11px -10px}.rs-v button::after{inset:-6px 0}.rs-v button:first-child{border-radius:999px 0 0 999px}.rs-v button:last-child{border-radius:0 999px 999px 0}.rs-v button:only-child{border-radius:999px}
 #s-race .kbar{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin:2px 0 4px}#s-race .kbar .lnk-s{margin-left:0;white-space:nowrap}
 #s-race .tkt{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0}#s-race .tkt button{height:32px;padding:0;border-radius:999px;border:1.5px solid #e2e1db;background:#fff;font-size:11px;font-weight:700;white-space:nowrap;color:var(--ink);font-family:inherit}#s-race .tkt button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 #s-race .nbh{display:flex;align-items:center;gap:8px;margin:10px 0 4px}#s-race .nbh label{font-family:'DM Mono','M PLUS Rounded 1c','Zen Maru Gothic',sans-serif;font-size:9.5px;color:var(--mute);letter-spacing:.06em}#s-race .nbh button{border:1.5px solid #e2e1db;border-radius:999px;background:#fff;font-size:10px;font-weight:700;padding:2px 9px;color:var(--ink);font-family:inherit}#s-race .nbh button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -599,7 +600,7 @@ html[data-theme=dark] #rsel .rs-r button .ck svg{stroke:#6d6f75}html[data-theme=
 #s-race .b10k{margin-top:10px;width:100%;padding:12px 12px;border-radius:999px;border:none;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center;background:#f6f1e6;color:var(--ac);font-family:inherit}
 #s-race .b10k:disabled{opacity:.5}#s-race .b10k i{width:16px;height:16px;display:block}#s-race .b10k i svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2}
 #s-race .tkl td,#s-race .tkl th{padding:7px 2px}#s-race .tkl td:first-child{padding-left:0}#s-race .tkl td:last-child,#s-race .tkl th:last-child{padding-right:0}#s-race .tkl .cap{width:20px;height:20px;font-size:11px}
-#s-race .zt input.ko2{width:44px;padding:4px 2px;border:1.5px solid #e2e1db;border-radius:6px;font-size:12.5px;text-align:right;font-family:'DM Mono','M PLUS Rounded 1c','Zen Maru Gothic',sans-serif;background:#fff;color:var(--ink)}
+#s-race .zt input.ko2.l6{font-size:10.5px;line-height:18px}#s-race .zt input.ko2{width:42px;letter-spacing:-.05em;padding:4px 2px;border:1.5px solid #e2e1db;border-radius:6px;font-size:12.5px;text-align:right;font-family:'DM Mono','M PLUS Rounded 1c','Zen Maru Gothic',sans-serif;background:#fff;color:var(--ink)}
 #s-race .zt button.x{border:none;background:none;font-size:15px;color:var(--mute);padding:0 2px;line-height:1;font-family:inherit}
 #s-race .tkl tr.hit td,#s-race .tkl tr.hb td{background:#e1f5ee}#s-race .tkl tr.back td,#s-race .tkl tr.hb.bk td{background:#fff8e1}#s-race .tkl tr.miss td{opacity:.42}
 #s-race .tkl tr.hit td,#s-race .tkl tr.back td{border-bottom:none}
@@ -609,6 +610,7 @@ html[data-theme=dark] #rsel .rs-r button .ck svg{stroke:#6d6f75}html[data-theme=
 #s-race .kst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 6px;border-top:1.5px solid var(--ink);padding-top:8px;margin-top:6px}#s-race .kst label{font-family:'DM Mono','M PLUS Rounded 1c','Zen Maru Gothic',sans-serif;font-size:9px;color:var(--mute);display:block;letter-spacing:.06em}#s-race .kst b{font-size:14px;font-weight:700;white-space:nowrap}
 #s-race .kres{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:10px 12px;border-radius:12px;background:#f7f6f2;font-size:12px;font-weight:700}#s-race .kres.win{background:#e1f5ee}#s-race .kres small{display:block;font-size:10px;color:var(--mute);font-weight:500}#s-race .kres b{font-family:'DM Mono','M PLUS Rounded 1c','Zen Maru Gothic',sans-serif;font-weight:500}
 
+.kw{word-break:keep-all;overflow-wrap:anywhere}.nb{white-space:nowrap}
 
 .wmap{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}   
 .wmap svg{width:124px;height:112px;flex:none;overflow:visible}
@@ -633,6 +635,8 @@ html[data-theme=dark] #rsel .rs-r button .ck svg{stroke:#6d6f75}html[data-theme=
 #s-race .rcw .wmap{margin-top:0;flex:1;min-width:0;gap:8px}
 #s-race .rcw .wmap svg{width:110px;height:100px}
 #s-race .rcw .wmap .wt b{font-size:14px;white-space:nowrap}
+@media(max-width:374px){#s-race #sec-win .zt :is(td,th),#s-race #kt :is(td,th){padding-left:4px;padding-right:4px}}
+@media(max-width:345px){#s-race .rcw-g{gap:4px}#s-race .rcw-go{width:74px}#s-race .rcw .wmap{gap:4px}#s-race .rcw .wmap svg{width:74px;height:67px}#s-race .rcw .wmap .wt b{font-size:12.5px;letter-spacing:-.04em}#s-race .rcw .wmap .wt small{font-size:9.5px;letter-spacing:-.03em;white-space:nowrap}#s-record .rec2 .evg summary{gap:4px}#s-record .rec2 .evg summary em{font-size:9.5px;letter-spacing:-.04em}}
 
 
 .cap,.nc b{font-family:'M PLUS Rounded 1c','Zen Maru Gothic',sans-serif;font-weight:800;border:none;box-shadow:0 1px 2px rgba(0,0,0,.13)}
@@ -993,12 +997,12 @@ html[data-theme=dark] .lxt-q .h i{color:var(--mute)}
 html[data-theme=dark] .lxt-q .h em{color:#bebebe}
 html[data-theme=dark] .lxt-q .n{color:#a7aab0}
 html[data-theme=dark] .lxt-q .w{color:var(--ac)}
-html[data-theme=dark] .lxt-q.fin{color:#8d9097}
-html[data-theme=dark] .lxt-q.fin .h b{color:#ececea}
-html[data-theme=dark] .lxt-q.fin .n{color:#8d9097}
-html[data-theme=dark] .lxt-q.fin .h em{color:#8d9097}
-html[data-theme=dark] .lxt-q.dis{color:#ececea}
-html[data-theme=dark] .lxt-q.dis .n{color:#ececea}
+html[data-theme=dark] .lxt-q.fin{color:#7b7e85}
+html[data-theme=dark] .lxt-q.fin .h b{color:#6f7278}
+html[data-theme=dark] .lxt-q.fin .n{color:#7b7e85}
+html[data-theme=dark] .lxt-q.fin .h em{color:#6f7278}
+html[data-theme=dark] .lxt-q.dis{color:#686c74}
+html[data-theme=dark] .lxt-q.dis .n{color:#686c74}
 html[data-theme=dark] .lxt-q.nx .h b{color:var(--ac)}
 html[data-theme=dark] .lxt-q.nx .n{color:var(--ac)}
 html[data-theme=dark] .lxt-q .g{background:#916b00}
@@ -1251,7 +1255,7 @@ html[data-theme=dark] #s-race .sec .sh .shic svg{stroke:var(--ac);fill:none}
 html[data-theme=dark] #s-race .sec .sh .shic em{background:#392f14;color:#cfbc91}
 html[data-theme=dark] #s-race .sec .sh span.shr,html[data-theme=dark] #s-race .sec .sh>span{color:var(--mute)}
 html[data-theme=dark] #s-race h3{color:#ececea}
-html[data-theme=dark] #s-race h3::before{background:#392f14}
+html[data-theme=dark] #s-race h3::before{background:#d5b75a}
 html[data-theme=dark] #s-race h3 small{color:#bebeba}
 html[data-theme=dark] #s-race .note{color:var(--soft)}
 html[data-theme=dark] #s-race .ptb{background:#2e2817}
@@ -1621,7 +1625,7 @@ html[data-theme=dark] #s-record .rec2 .rc>.rc{background:#1a1c21;box-shadow:none
 </div></div>
 <script>
 const DAYS=["20261216"];             
-const BUILT='2026-12-16T2345';
+const BUILT='2026-12-16T2350';
 const GATED=true;         
 const NOTE_URL="";       
 const $=s=>document.querySelector(s);
@@ -1842,7 +1846,7 @@ function windMap(w){ const cx=62, cy=58, L=44, R=20, s=(w.turn==='右')?-1:1, ha
     arr=`<path class="wm-arr" d="M ${x1.toFixed(1)},${y1.toFixed(1)} L ${x2.toFixed(1)},${y2.toFixed(1)}"/><path class="wm-arrh" d="M -7,-4.5 L 0,0 L -7,4.5 Z" transform="translate(${x2.toFixed(1)},${y2.toFixed(1)}) rotate(${ang.toFixed(0)})"/>`; }
   const n=`<g class="wm-n"><path d="M 10,16 L 13,8 L 16,16 Z"/><text x="13" y="26" text-anchor="middle">N</text></g>`;
   const words=windWords(w); const spd=w.sp!=null?`<b>${w.di!=null?jp16of(w.di)+' ':''}${(+w.sp).toFixed(1)} m/s</b>`:'<b>—</b>';
-  return `<div class="wmap"><svg viewBox="0 0 124 112" aria-hidden="true">${n}${trk}${arr}</svg><div class="wt">${spd}${w.time?`<small>${esc(String(w.time))}${w.note?' '+esc(w.note):''}</small>`:(w.note?`<small>${esc(w.note)}</small>`:'')}${words?`<span>直線は <em>${words}</em></span>`:(has?'':'<span class="wm-note">トラックの向きは準備中</span>')}</div></div>`; }
+  return `<div class="wmap"><svg viewBox="0 0 124 112" aria-hidden="true">${n}${trk}${arr}</svg><div class="wt">${spd}${w.time?`<small>${esc(String(w.time))}${w.note?' '+esc(w.note):''}</small>`:(w.note?`<small>${esc(w.note)}</small>`:'')}${words?`<span>直線は <em class="kw">${words.replace('の横風','の<wbr>横風').replace('斜め','斜め<wbr>').replace('（','<wbr>（')}</em></span>`:(has?'':'<span class="wm-note">トラックの向きは準備中</span>')}</div></div>`; }
 const straightWord=m=>m>=500?'とても長い':m>=350?'長い':m>=250?'ふつう':'短い';
  
 function rcdCard(r,LK){  
@@ -1934,7 +1938,7 @@ function evSec(r,n,LK,fin){ let body='';
 function alertBlock(r){ const SO=(r.runners||[]).filter(x=>!x.scr&&x.odds>0).reduce((a,x)=>a+1/x.odds,0), MK=h=>(h.odds>0&&SO>0)?(1/h.odds)/SO:null;    
   const A=(r.runners||[]).filter(h=>!h.scr&&h.alert>=1).sort((a,b)=>(b.alert-a.alert)||(a.odds-b.odds));
   const body=A.length?`<div class="alc">${A.map(h=>`<div class="a"><div class="ah">${cap(h)}<b>${esc(h.name)}</b><span class="al">${h.alert>=2?'人気の割に':'やや'}</span><span class="od">単勝 ${h.odds!=null?h.odds.toFixed(1):'—'}${h.pop?'・'+h.pop+'人気':''}</span></div><div class="ap">人気 ${pct(MK(h))}% → うまみ <em>${pct(h.p)}%</em><small>${esc(h.jockey||'')}／${esc(h.trainer||'')}</small></div>${favRows(h).replace('<h4>人気馬だったときの実績</h4>','')}</div>`).join('')}</div>`:'<div class="alc-none">今回は該当なし。</div>';
-  return `<h3>人気裏切りアラート<small>単勝5倍以下の人気馬のうち、うまみの勝率が人気を下回るか、騎手・厩舎・その組み合わせが人気馬だったときに見込みより来ていない馬。「100回中 見込み24→実際15」は、同じ人気の馬が普通どれだけ勝つかとの比べ。</small></h3>${body}`; }
+  return `<h3>人気裏切りアラート<small class="kw">${'単勝5倍以下の人気馬のうち、|うまみの勝率が|人気を下回るか、|騎手・|厩舎・|その組み合わせが|人気馬だったときに|見込みより|来ていない馬。|「100回中 見込み24→実際15」は、|同じ人気の馬が|普通|どれだけ勝つかとの|比べ。'.replace(/\|/g,'<wbr>')}</small></h3>${body}`; }
  
 const TKK=()=>'sunao_tk_'+DAY, TYPES=['単勝','複勝','馬連','ワイド','馬単','3連複','3連単'];
 const ROWS={'単勝':['馬番'],'複勝':['馬番'],'馬連':['軸','相手'],'ワイド':['軸','相手'],'馬単':['1着','2着'],'3連複':['軸','相手','相手'],'3連単':['1着','2着','3着']};
@@ -1965,8 +1969,9 @@ const plS=v=>(v>=0?'+':'−')+Math.abs(Math.round(v)).toLocaleString()+'円';
 function betLine(r){ const s=betSum(r); if(!s) return ''; return `<div class="kres${s.ret>s.inv?' win':''}"><span>${s.hits?`的中 ${s.hits}点／購入${s.pts}点`:'この買い目は不的中'}${s.back?`<small>返還 ${s.back}点</small>`:''}${s.unk?`<small>${s.unk}点は払戻が無い券種</small>`:''}</span><b class="mono">${yenS(s.inv)} → ${yenS(s.ret)}（${plS(s.ret-s.inv)}）</b></div>`; }
 function betSec(r,n,LK){ if(LK) return `<div class="sec" id="sec-bet">${sh(n,'coin','買い方',lkTag(1)+'会員')}${lockBox(DAY,'資金配分と券種は会員向け。')}</div>`;
   const hs=r.runners; const st=tkState(r.rid)[1]; const hv=h=>{ const x=st.hand&&st.hand[h.uno]; if(x!=null&&x!=='') return esc(String(x)); return h.p!=null?(h.p*100).toFixed(1):''; };
+  const hf=h=>{ const x=st.hand&&st.hand[h.uno]; return (x!=null&&x!=='')||h.p==null?'':String(h.p*100); };    
   const body=`<h3>勝率の見立て</h3><div class="tw"><table class="zt" id="kt"><thead><tr><th class="l">番</th><th class="l">馬名</th><th>勝率%</th><th>単勝</th><th>期待値</th></tr></thead><tbody>`+
-    hs.map((h,i)=>`<tr data-i="${i}"${h.scr?' class="scr"':''}><td class="l">${cap(h)}</td><td class="l nm">${esc(h.name)}</td><td class="kpc"><input class="c kp" value="${h.scr?'0':hv(h)}"${h.scr?' disabled':''}></td><td class="mono kod">${h.scr?'取消':(h.odds?h.odds.toFixed(1):'—')}</td><td class="mono kev">—</td></tr>`).join('')+
+    hs.map((h,i)=>`<tr data-i="${i}"${h.scr?' class="scr"':''}><td class="l">${cap(h)}</td><td class="l nm">${esc(h.name)}</td><td class="kpc"><input class="c kp" value="${h.scr?'0':hv(h)}" data-f="${h.scr?'':hf(h)}"${h.scr?' disabled':''}></td><td class="mono kod">${h.scr?'取消':(h.odds?h.odds.toFixed(1):'—')}</td><td class="mono kev">—</td></tr>`).join('')+
     `</tbody></table></div><div class="sum"><span>勝率の合計 <b class="mono" id="kpsum">—</b><small class="kph" id="kphint"></small></span></div>
     <div class="kbar"><button class="lnk-s" id="knorm" type="button">100%にならす</button><button class="lnk-s" id="kapply" type="button">${st.handOn?'期待値に反映済み':'期待値に反映'}</button>${st.hand?'<button class="lnk-s" id="kreset" type="button">AIに戻す</button>':''}</div>
     <h3>買い目を組む</h3><div class="tkt" id="tkt">${TYPES.map(t=>`<button type="button" data-t="${t}"${t===st.type?' class="on"':''}>${t}</button>`).join('')}</div><div id="tkm"></div>
@@ -1976,7 +1981,7 @@ function betSec(r,n,LK){ if(LK) return `<div class="sec" id="sec-bet">${sh(n,'co
     <div class="note">自動で入るのは単勝オッズだけ。複勝・馬連などは、オッズの欄に手で入れると期待値と配分が出ます。</div>`;
   return `<div class="sec" id="sec-bet">${sh(n,'coin','買い方',lkTag(1)+'会員・最適配分')}${body}</div>`; }
 function bindKelly(r){ const hs=r.runners, n=hs.length; if(!$('#kt')) return; const [all,st]=tkState(r.rid); const save=()=>{ all[r.rid]=st; ls.set(TKK(),all); }; let cur=[]; bindKelly.rid=r.rid;
-  const rates=()=>{ const v=[...document.querySelectorAll('#kt .kp')].map(x=>+x.value||0), t=v.reduce((a,b)=>a+b,0); $('#kpsum').textContent=t.toFixed(0)+'%'; $('#kpsum').style.color=Math.abs(t-100)>3?'#9a6a00':''; const hn=$('#kphint'); if(hn) hn.textContent=Math.abs(t-100)>3?'100%にならして計算':''; return v.map(x=>x/(t||1)); };
+  const rates=()=>{ const v=[...document.querySelectorAll('#kt .kp')].map(x=>(x.dataset.f&&x.value===x.defaultValue)?+x.dataset.f:(+x.value||0)), t=v.reduce((a,b)=>a+b,0); $('#kpsum').textContent=t.toFixed(0)+'%'; $('#kpsum').style.color=Math.abs(t-100)>3?'#9a6a00':''; const hn=$('#kphint'); if(hn) hn.textContent=Math.abs(t-100)>3?'100%にならして計算':''; return v.map(x=>x/(t||1)); };
   const keyOf=t=>t.type+'|'+t.idx.join(','); const sep=t=>(t.type==='馬単'||t.type==='3連単')?'<span class="dash">＞</span>':'<span class="dash">–</span>';
   const autoOdds=t=>t.type==='単勝'?(hs[t.idx[0]].odds||0):0;    
   const oddsOf=t=>{ const k=keyOf(t); if(st.odds[k]!=null&&st.odds[k]!=='') return +st.odds[k]||0; return autoOdds(t); };
@@ -1992,12 +1997,14 @@ function bindKelly(r){ const hs=r.runners, n=hs.length; if(!$('#kt')) return; co
     const k4=$('#kres4'); if(k4) k4.innerHTML=betLine(r);
     const tot=cur.reduce((a,t)=>a+t.yen,0), hit=cur.reduce((a,t)=>a+t.prob,0), wo=cur.filter(t=>t.odds>0&&t.yen>0), ret=wo.reduce((a,t)=>a+t.prob*t.odds*t.yen,0), inv=wo.reduce((a,t)=>a+t.yen,0), ev=inv>0?ret/inv:null, allO=cur.length&&cur.every(t=>t.odds>0), gos=allO?1/cur.reduce((a,t)=>a+1/t.odds,0):null;
     const sm=$('#ksum'); if(sm) sm.innerHTML=[['点数',cur.length+'点'],['当たる確率の合計',(Math.min(1,hit)*100).toFixed(1)+'%'],['全体の倍率',gos?gos.toFixed(1)+'倍':'—'],['期待値',ev!=null?ev.toFixed(2):'—'],['合計',tot.toLocaleString()+'円']].map(([l,v])=>`<div><label>${l}</label><b class="mono">${v}</b></div>`).join(''); };
-  const ktEV=p=>{ document.querySelectorAll('#kt tbody tr').forEach((tr,i)=>{ const h=hs[i]; if(!h) return; const o=tr.querySelector('.kod'), e=tr.querySelector('.kev');
-      if(o) o.textContent=h.scr?'取消':(h.odds?h.odds.toFixed(1):'—'); const ev=(h.odds&&p[i]>0)?p[i]*h.odds:null, et=h.scr?'':(ev==null?'':(Math.round(ev*100)/100>=1.2?'e2':Math.round(ev*100)/100>=1?'e1':''));    
+  const ktEV=p=>{ const ins=[...document.querySelectorAll('#kt .kp')], dflt=ins.length>0&&ins.every(x=>x.disabled||(x.dataset.f&&x.value===x.defaultValue));    
+    document.querySelectorAll('#kt tbody tr').forEach((tr,i)=>{ const h=hs[i]; if(!h) return; const o=tr.querySelector('.kod'), e=tr.querySelector('.kev');
+      if(o) o.textContent=h.scr?'取消':(h.odds?h.odds.toFixed(1):'—'); const pi=(dflt&&!h.scr&&h.p!=null)?h.p:p[i], ev=(h.odds&&pi>0)?pi*h.odds:null, et=h.scr?'':evTierL(ev,h.odds);    
       if(e){ e.textContent=ev!=null?ev.toFixed(2):'—'; } tr.classList.toggle('e1',et==='e1'); tr.classList.toggle('e2',et==='e2'); }); };
+  const ov=t=>t.odds?String(t.odds>=1000?Math.round(t.odds):t.odds):'';    
   const renderList=()=>{ const p=rates(); ktEV(p); const H=harv(p); cur=st.list.map(t=>({...t,prob:probOf(H,t),odds:oddsOf(t),hit:tkHit(r,t)})); if(!cur.length){ $('#kout').innerHTML=''; return; }
     const hbar=t=>!t.hit?'':t.hit.back?`<tr class="hb bk"><td colspan="7"><span class="hbl">返還</span><b class="mono hret"></b><small>取消・除外の馬を含む</small></td></tr>`:`<tr class="hb"><td colspan="7"><span class="hbl">的中</span><b class="mono hret"></b><small>${yenS(t.hit.y)}／100円</small></td></tr>`;
-    $('#kout').innerHTML=`<div class="tw"><table class="zt tkl"><thead><tr><th class="l">券種</th><th class="l">買い目</th><th>当たる<br>確率</th><th>オッズ</th><th>期待値</th><th>金額</th><th></th></tr></thead><tbody>`+cur.map(t=>`<tr class="tkr${!t.hit?(t.hit===false?' miss':''):t.hit.back?' back':' hit'}"><td class="l">${t.type}</td><td class="l">${t.idx.map(i=>cap(hs[i])).join(sep(t))}</td><td class="mono">${(t.prob*100).toFixed(1)}%</td><td><input class="c ko2" value="${t.odds?t.odds:''}" placeholder="—"></td><td class="mono ev"></td><td class="mono yen"></td><td><button type="button" class="x" aria-label="消す">×</button></td></tr>${hbar(t)}`).join('')+`</tbody></table></div><div class="kst" id="ksum"></div><div id="kres4"></div>`;
+    $('#kout').innerHTML=`<div class="tw"><table class="zt tkl"><thead><tr><th class="l">券種</th><th class="l">買い目</th><th>当たる<br>確率</th><th>オッズ</th><th>期待値</th><th>金額</th><th></th></tr></thead><tbody>`+cur.map(t=>`<tr class="tkr${!t.hit?(t.hit===false?' miss':''):t.hit.back?' back':' hit'}"><td class="l">${t.type}</td><td class="l">${t.idx.map(i=>cap(hs[i])).join(sep(t))}</td><td class="mono">${(t.prob*100).toFixed(1)}%</td><td><input class="c ko2${ov(t).length>5?' l6':''}" value="${ov(t)}" placeholder="—"></td><td class="mono ev"></td><td class="mono yen"></td><td><button type="button" class="x" aria-label="消す">×</button></td></tr>${hbar(t)}`).join('')+`</tbody></table></div><div class="kst" id="ksum"></div><div id="kres4"></div>`;
     document.querySelectorAll('#kout .ko2').forEach((inp,i)=>inp.oninput=()=>{ st.odds[keyOf(cur[i])]=inp.value; cur[i].odds=+inp.value||0; save(); money(); });
     document.querySelectorAll('#kout .x').forEach((b,i)=>b.onclick=()=>{ st.list.splice(i,1); save(); renderList(); }); money(); };
   const rerender=()=>{ const y=window.scrollY; renderRacePage(r); window.scrollTo(0,y); };
@@ -2194,7 +2201,7 @@ async function renderRecord(useCache){ const el=$('#s-record'); if(!el) return;
       <div class="rnt">期待値＝勝率×単勝オッズ・${DSR}</div>${evBlk(E,md)}</div>
     <div class="rtp" data-t="um" id="rec-um"><div class="defs"><span><span class="k g">一番だし</span>軸も相手も強い組</span><span><span class="k g2">二番だし</span>条件に合う組すべて</span></div>
       <div class="rnt">軸1頭から相手2頭まで</div>${umRecBlk(E)}</div>
-    <details class="evg rhow" style="margin-top:18px"><summary><span>数え方</span></summary><div class="note">単勝・複勝は、発走前に確定した一番だしで数えています。一番だしは期待値（勝率×単勝オッズ）が${gTh().toFixed(2)}以上・単勝${gCap()}倍未満の馬です。<br>成績は100円ずつ買ったときのもので、払戻は確定の単勝・複勝（100円あたり）。的中は、単勝は1着、複勝は払戻があった馬を数えます。<br>結果が出たレースだけ数えています。発走までに判定が届かなかったレース、結果が取れなかったレース、取消・除外の馬は数えません。<br>馬連は、発走前に出した組です。取消が入った馬・組は返還なので数えません。<br>単勝は大きい配当に寄るので、日ごとの差が大きくなります。<br>勝率は、そのとき画面に出していたものです。頭数が少ない帯は、ばらつきが大きくなります。</div></details></div>`; }
+    <details class="evg rhow" style="margin-top:18px"><summary><span>数え方</span></summary><div class="note">単勝・複勝は、発走前に確定した一番だしで数えています。一番だしは期待値（勝率×単勝オッズ）が${gTh().toFixed(2)}以上・単勝${gCap()}倍未満の馬です。<br>成績は100円ずつ買ったときのもので、払戻は確定の単勝・複勝（100円あたり）。的中は、単勝は1着、複勝は払戻があった馬を数えます。<br>結果が出たレースだけ数えています。発走までに判定が届かなかったレース、結果が取れなかったレース、取消・除外の馬は数えません。<br>馬連は、発走前に出した組です。取消が入った馬・組は返還なので数えません。<br>単勝は大きい配当に寄るので、日ごとの差が大きくなります。<br>勝率は、そのとき画面に出していたものです。頭数が少ない帯は、<span class="nb">ばらつき</span>が大きくなります。</div></details></div>`; }
 function renderMem(){ const el=$('#s-mem');
   if(!GATED){ el.innerHTML=`<h2>${ico('user')}会員</h2><div class="box"><b>週の合い言葉は準備中</b><p>いまは全部のレースをそのまま見られます。</p></div>`; return; }
   const od=Object.keys(OPEN).filter(d=>DAYS.includes(d)).sort();
@@ -2276,7 +2283,7 @@ async function main(){ if(!DAYS.length){ $('#hd').innerHTML='<div class="wm"><i>
   document.querySelectorAll('.nav button[data-k]').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(k==='up'){ window.scrollTo({top:0,behavior:'smooth'}); return; } if(k==='list'){ showTab('races'); return; } showTab(k); });
   let lastY=window.scrollY; window.addEventListener('scroll',()=>{ const y=window.scrollY; lastY=y; const rs=$('#rsel'); if(rs) rs.classList.toggle('stuck',y>40); },{passive:true});
   const pull=async()=>{ try{ const r=await fetch(`data/${DAY}.json?t=${Date.now()}`,{cache:'no-store'}); if(r.status===404){ location.reload(); return; } const j=await r.json(); if(j.built!==DATA.built){ CACHE[DAY]=j; if(GATED){ try{ const e=await fetch(`data/enc.json?t=${Date.now()}`,{cache:'no-store'}); if(e.ok){ ENC=await e.json(); OPEN={}; for(const pw of (ls.get(LSK,[])||[])){ try{ await openWith(pw); }catch(x){} } } }catch(x){} } await setDay(DAY); keepUOD(); const y=window.scrollY; renderAll(); window.scrollTo(0,y); } }catch(e){} };
-  const TPLV='5521143137';    
+  const TPLV='d34de20cd3';    
   const vReload=v=>{ if(!v||TPLV.indexOf('__')===0||v===TPLV) return false; let t={}; try{ t=JSON.parse(sessionStorage.getItem('sunao_vtry')||'{}'); }catch(e){} if(t.v===v&&Date.now()-(t.t||0)<120000) return false; try{ sessionStorage.setItem('sunao_vtry',JSON.stringify({v,t:Date.now()})); }catch(e){} location.replace(location.pathname+'?v='+v+(cur.race?'&r='+cur.race:'')); return true; };
   let LASTP=Date.now(), BUSY=false;                  
   const tick=async()=>{ if(BUSY||document.hidden) return; BUSY=true;
